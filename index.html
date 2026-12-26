@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ewan Redgrift</title>
+    <meta
+      name="description"
+      content="Ewan Redgrift, electrical engineering student at Western University. Processors, FPGAs, circuit boards and firmware."
+    />
+    <meta property="og:title" content="Ewan Redgrift" />
+    <meta
+      property="og:description"
+      content="Electrical engineering student at Western University. Processors, FPGAs, circuit boards and firmware."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%237d1424'/%3E%3Cpath d='M16 4l7 9h-4l6 8h-7v6h-4v-6H7l6-8H9z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <nav aria-label="Sections">
+          <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a
+          ><a href="#reading">Reading</a><a href="#contact">Contact</a>
+        </nav>
+        <h1>Ewan Redgrift</h1>
+        <p class="lede">
+          I study electrical engineering at Western University, and I like the part of computing you can put a
+          probe on: processors, circuit boards and the firmware in between.
+        </p>
+      </div>
+      <figure class="view">
+        <div class="water">
+          <canvas
+            id="lake"
+            role="img"
+            aria-label="Line engraving of a canoe on Lake Superior, with rolling forested hills behind it"
+          ></canvas>
+          <button
+            id="canoe"
+            type="button"
+            aria-label="Canoe. Drag it, or use the arrow keys, to move it across the lake."
+          ></button>
+        </div>
+        <figcaption class="wrap" id="sky">The shore of Lake Superior.</figcaption>
+      </figure>
+    </header>
+
+    <main class="wrap">
+      <section id="about">
+        <h2>About</h2>
+        <div class="row">
+          <div class="side">
+            <p>Stratford, Ontario</p>
+            <p>B.E.Sc., Electrical Engineering<br />Western University<br />Expected May 2029</p>
+          </div>
+          <div>
+            <p>
+              Most of what I build sits close to the hardware. In the last while that has meant a RISC-V
+              processor, a circuit board that plays music at the wrong moment, and firmware for drones that
+              set off avalanches on purpose.
+            </p>
+            <p>
+              I learn best by finishing the thing and then writing down what broke. Each project below has a
+              note on what went wrong, which is usually the most useful part.
+            </p>
+            <p>
+              Away from the bench, I like multi-day hikes and living off the grid in northern Ontario,
+              preferably somewhere that looks like the picture above.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+
+        <article class="row proj">
+          <div class="side">
+            <p>SystemVerilog, Vivado, ModelSim, PYNQ-Z2</p>
+            <p><a href="https://github.com/EwanRedgrift/RV32I-Single-Cycle">Source on GitHub</a></p>
+          </div>
+          <div>
+            <h3>A five-stage RISC-V processor</h3>
+            <p>
+              This began as a single-cycle core, built by following an online course. I then split it into a
+              five-stage pipeline, added forwarding, stalls and branch flushing, and took it through synthesis
+              and timing analysis onto a real FPGA, where it runs at 90&nbsp;MHz.
+            </p>
+            <p>
+              I tested it with a bubble sort, a Fibonacci sequence and a search for the largest value in an
+              array. On the board, all three match the simulation cycle for cycle, at 1.24 to 1.52 cycles per
+              instruction.
+            </p>
+            <figure class="photo">
+              <img
+                src="pynq.jpg"
+                width="1200"
+                height="790"
+                alt="A pink PYNQ-Z2 development board, powered on with a red light lit"
+                loading="lazy"
+              />
+              <figcaption>The PYNQ-Z2 running the processor.</figcaption>
+            </figure>
+            <p class="wrong">
+              <b>What went wrong.</b> Vivado deleted my CPU. The top module had no outputs, so synthesis
+              concluded that nothing depended on it and removed the entire processor. Adding debug outputs
+              brought it back.
+            </p>
+          </div>
+        </article>
+
+        <article class="row proj">
+          <div class="side">
+            <p>SystemVerilog, Vivado, Python, UART</p>
+            <p><a href="https://github.com/EwanRedgrift/fpga-tictactoe-minimax">Source on GitHub</a></p>
+            <p><a href="https://youtu.be/ZjctwWpLDHU">Watch it win</a></p>
+          </div>
+          <div>
+            <h3>Tic-tac-toe that cannot be beaten</h3>
+            <p>
+              A minimax search built directly in hardware. Hardware has no call stack to recurse on, so I gave
+              it one of its own, run by a state machine. From an empty board it searches about 550,000
+              positions in 31&nbsp;ms, and it agrees with a software version on all 4,520 boards a game can
+              reach.
+            </p>
+            <div class="game">
+              <div id="board" role="group" aria-label="Tic-tac-toe board"></div>
+              <div class="talk">
+                <p id="say" role="status">
+                  It is X and moves first. You are O. This copy uses the same rules and scoring as the FPGA,
+                  but runs in your browser.
+                </p>
+                <button id="again" type="button">New game</button
+                ><button id="first" type="button">I’ll go first</button>
+              </div>
+            </div>
+            <p class="wrong">
+              <b>What went wrong.</b> My first scoring treated every win as equal, so the AI would sometimes
+              see a winning move and put it off. Counting the pieces on the board taught it to finish the
+              game.
+            </p>
+          </div>
+        </article>
+
+        <article class="row proj">
+          <div class="side">
+            <p>Autodesk Fusion, C, STM32L0, low-power design</p>
+            <p><a href="https://github.com/EwanRedgrift/timed-piezo-driver">Source on GitHub</a></p>
+          </div>
+          <div>
+            <h3>A very patient prank</h3>
+            <p>
+              A small battery-powered board, made to be hidden in a friend’s apartment. It wakes every few
+              hours, plays about ten seconds of a song on three tiny buzzers, and goes quiet before anyone can
+              find it.
+            </p>
+            <p>
+              It was also how I taught myself PCB design, and the first project I did entirely alone:
+              schematic, layout, firmware and bring-up. A good prank has to outlast suspicion, so the
+              engineering is mostly about power. The STM32 spends nearly all its life in STOP mode, where the
+              datasheet puts it at about 1&nbsp;µA, and runs from a single coin cell. A timer wakes it, PWM
+              drives a MOSFET for each buzzer, and it goes back to sleep.
+            </p>
+            <p class="wrong">
+              <b>What went wrong.</b> The first boards were almost silent, which is a poor quality in a prank.
+              Each buzzer needed a resistor across it, so I soldered on three by hand. They are 68&nbsp;kΩ
+              because that is what I had lying around.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+        <article class="row">
+          <div class="side">
+            <p>May to August 2026<br />Ottawa, Ontario</p>
+          </div>
+          <div>
+            <h3>Aerial Vehicle Safety Solutions</h3>
+            <p class="role">Electrical engineering intern</p>
+            <p>
+              I worked on drones used for avalanche control, building the STM32 firmware and induction-coil
+              hardware that set off a charge remotely. The control firmware switches its outputs on radio
+              commands, with latched safety logic, and was validated at a range of 1&nbsp;km.
+            </p>
+            <p>
+              I also built a production test jig that cut the time per unit at its stage by 25%, designed
+              two-layer boards for other test systems, and wrote Python tools to read their logs.
+            </p>
+          </div>
+        </article>
+        <article class="row">
+          <div class="side">
+            <p>September 2025 to present<br />Western University</p>
+          </div>
+          <div>
+            <h3>WE Bots</h3>
+            <p class="role">Software team, humanoid robotics</p>
+            <p>
+              We are teaching a humanoid robot to walk. I work on the reinforcement learning models, using
+              TensorFlow and the Webots simulator, where falling over is free.
+            </p>
+          </div>
+        </article>
+        <article class="row">
+          <div class="side">
+            <p>January to July 2023<br />Hybrid</p>
+          </div>
+          <div>
+            <h3>Develop the Future</h3>
+            <p class="role">iOS student developer co-op, in partnership with Apple</p>
+            <p>
+              I built a habit-tracking iPhone app in SwiftUI with the OpenAI API, and demonstrated it live to
+              Apple Canada leaders.
+            </p>
+          </div>
+        </article>
+        <article class="row">
+          <div class="side">
+            <p>September 2022 to July 2025<br />Stratford District Secondary School</p>
+          </div>
+          <div>
+            <h3>VEX V5 Robotics</h3>
+            <p class="role">Team captain</p>
+            <p>
+              I led the team to three provincial qualifications, wrote the autonomous routines in C++ with PID
+              control, and designed custom circuit boards.
+            </p>
+          </div>
+        </article>
+        <div class="row">
+          <div class="side"><p>Tools I use</p></div>
+          <div>
+            <p><b>Languages:</b> SystemVerilog, Verilog, C, C++, Python, RISC-V assembly, Swift.</p>
+            <p>
+              <b>Digital design:</b> RTL, FPGAs, state machines, pipelining, testbenches, synthesis, static
+              timing analysis, on-chip logic analysis.
+            </p>
+            <p>
+              <b>Embedded and PCB:</b> STM32, ESP32, PWM, UART, low-power design, Altium, Autodesk Fusion.
+            </p>
+            <p><b>Software:</b> Vivado, ModelSim, Icarus Verilog, STM32CubeIDE, Git, Linux.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reading" class="books">
+        <h2>Reading</h2>
+        <article class="row">
+          <div class="side"><p>Reading now</p></div>
+          <div>
+            <h3>Why Nations Fail</h3>
+            <p class="role">Daron Acemoglu and James A. Robinson</p>
+            <p>
+              Why some countries grow rich and others stay poor, with the answer placed in their institutions.
+            </p>
+          </div>
+        </article>
+        <article class="row">
+          <div class="side"><p>Last read</p></div>
+          <div>
+            <h3>Chip War</h3>
+            <p class="role">Chris Miller</p>
+            <p>How the semiconductor became something countries compete over.</p>
+          </div>
+        </article>
+        <article class="row">
+          <div class="side"><p>Up next</p></div>
+          <div>
+            <h3>Range</h3>
+            <p class="role">David Epstein</p>
+            <p>
+              The case for breadth and late specialization, soon to be read by someone specializing in
+              electrical engineering.
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>Email is the best way to reach me, whether about work, a project, or a good trail.</p>
+        <div class="links">
+          <a href="mailto:ewanredgrift@gmail.com">ewanredgrift@gmail.com</a
+          ><a href="https://www.linkedin.com/in/ewan-redgrift/">LinkedIn</a
+          ><a href="https://github.com/EwanRedgrift">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="shoreline.js"></script>
+    <script src="lake.js"></script>
+    <script src="tictactoe.js"></script>
+  </body>
+</html>
