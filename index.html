@@ -32,8 +32,8 @@
         </nav>
         <h1>Ewan Redgrift</h1>
         <p class="lede">
-          I study electrical engineering at Western University, and I like the part of computing you can put a
-          probe on: processors, circuit boards and the firmware in between.
+          I’m an electrical engineering student at Western University. I build processors on FPGAs, write
+          firmware and design circuit boards, including one made purely to prank my friend.
         </p>
       </div>
       <figure class="view">
@@ -64,16 +64,12 @@
           <div>
             <p>
               Most of what I build sits close to the hardware. In the last while that has meant a RISC-V
-              processor, a circuit board that plays music at the wrong moment, and firmware for drones that
-              set off avalanches on purpose.
+              processor, a circuit board that plays music at the wrong moment, and the firmware and hardware
+              for drones that set off avalanches on purpose.
             </p>
             <p>
-              I learn best by finishing the thing and then writing down what broke. Each project below has a
-              note on what went wrong, which is usually the most useful part.
-            </p>
-            <p>
-              Away from the bench, I like multi-day hikes and living off the grid in northern Ontario,
-              preferably somewhere that looks like the picture above.
+              Away from the bench, I like getting up to northern Ontario, to spend a few days without cell
+              service or go backpacking on trails that look like the picture above.
             </p>
           </div>
         </div>
@@ -90,14 +86,19 @@
           <div>
             <h3>A five-stage RISC-V processor</h3>
             <p>
-              This began as a single-cycle core, built by following an online course. I then split it into a
-              five-stage pipeline, added forwarding, stalls and branch flushing, and took it through synthesis
-              and timing analysis onto a real FPGA, where it runs at 90&nbsp;MHz.
+              This began as a single-cycle core, built by following a Udemy course by
+              <a href="https://www.udemy.com/user/yoav-dror/">Yoav Dror</a>, which has since been taken down.
+              I then split it into a five-stage pipeline, added forwarding, stalls and branch flushing, and
+              took it through synthesis and timing analysis onto a real FPGA, where it runs at 90&nbsp;MHz.
             </p>
             <p>
               I tested it with a bubble sort, a Fibonacci sequence and a search for the largest value in an
               array. On the board, all three match the simulation cycle for cycle, at 1.24 to 1.52 cycles per
               instruction.
+            </p>
+            <p>
+              I built it while taking my introductory digital logic course. It was a great way to practise
+              outside of class, and it took me far beyond the course material.
             </p>
             <figure class="photo">
               <img
@@ -110,9 +111,15 @@
               <figcaption>The PYNQ-Z2 running the processor.</figcaption>
             </figure>
             <p class="wrong">
-              <b>What went wrong.</b> Vivado deleted my CPU. The top module had no outputs, so synthesis
-              concluded that nothing depended on it and removed the entire processor. Adding debug outputs
-              brought it back.
+              <b>What went wrong.</b> The pipeline was the hardest part, and most of that was hazards. With
+              five instructions in flight at once, a signal means nothing until you know which stage it came
+              from, and many of my bugs were hazard and forwarding logic listening to the wrong one. For a
+              while, branches jumped to the wrong address and stores saved old values. It came right once I
+              separated finding the newest copy of a register from choosing what the ALU works on.
+            </p>
+            <p>
+              Then Vivado deleted my CPU. The top module had no outputs, so synthesis decided nothing depended
+              on it and removed the whole processor. Adding debug outputs brought it back.
             </p>
           </div>
         </article>
@@ -143,9 +150,11 @@
               </div>
             </div>
             <p class="wrong">
-              <b>What went wrong.</b> My first scoring treated every win as equal, so the AI would sometimes
-              see a winning move and put it off. Counting the pieces on the board taught it to finish the
-              game.
+              <b>What went wrong.</b> I built this before my RISC-V processor and before any formal course in
+              digital logic design, and it shows. The code was not very maintainable, so going back to fix
+              things was hard: splitting one large file into modules left old names behind, and it stopped
+              compiling. My first scoring also treated every win as equal, so the AI would sometimes see a
+              winning move and put it off. Counting the pieces on the board taught it to finish the game.
             </p>
           </div>
         </article>
@@ -163,8 +172,7 @@
               find it.
             </p>
             <p>
-              It was also how I taught myself PCB design, and the first project I did entirely alone:
-              schematic, layout, firmware and bring-up. A good prank has to outlast suspicion, so the
+              It was also how I taught myself PCB design. A good prank has to outlast suspicion, so the
               engineering is mostly about power. The STM32 spends nearly all its life in STOP mode, where the
               datasheet puts it at about 1&nbsp;µA, and runs from a single coin cell. A timer wakes it, PWM
               drives a MOSFET for each buzzer, and it goes back to sleep.
@@ -188,13 +196,21 @@
             <h3>Aerial Vehicle Safety Solutions</h3>
             <p class="role">Electrical engineering intern</p>
             <p>
-              I worked on drones used for avalanche control, building the STM32 firmware and induction-coil
-              hardware that set off a charge remotely. The control firmware switches its outputs on radio
-              commands, with latched safety logic, and was validated at a range of 1&nbsp;km.
+              I worked on drones for extreme conditions, developing STM32 firmware and the control hardware it
+              runs on. The firmware responds to radio commands, with latched safety logic. The drones I was
+              developing are used for avalanche control.
             </p>
             <p>
-              I also built a production test jig that cut the time per unit at its stage by 25%, designed
-              two-layer boards for other test systems, and wrote Python tools to read their logs.
+              I also designed two-layer circuit boards for test systems, wrote Python tools to read their
+              logs, and built a production test jig.
+            </p>
+            <p>
+              In December 2026, the company won a $7.6-million contract to supply the Canadian military with
+              840 drones. From CTV News:
+              <a
+                href="https://www.ctvnews.ca/vancouver/article/canadian-firm-to-supply-840-drones-in-largest-drone-purchase-in-caf-history-joly-says/"
+                >Canadian firm wins ‘largest in history’ contract to supply aerial drones for military</a
+              >.
             </p>
           </div>
         </article>
@@ -219,8 +235,13 @@
             <h3>Develop the Future</h3>
             <p class="role">iOS student developer co-op, in partnership with Apple</p>
             <p>
-              I built a habit-tracking iPhone app in SwiftUI with the OpenAI API, and demonstrated it live to
-              Apple Canada leaders.
+              A semester-long co-op where high school students design, prototype and pitch an app of their
+              own, working alongside technical mentors and people from industry.
+            </p>
+            <p>
+              Mine was HabitChat, an iPhone habit tracker with a built-in AI coach that helps you pick up new
+              skills. I built it in SwiftUI with the OpenAI API, and demonstrated it live to Apple Canada
+              leaders.
             </p>
           </div>
         </article>
@@ -230,32 +251,17 @@
           </div>
           <div>
             <h3>VEX V5 Robotics</h3>
-            <p class="role">Team captain</p>
+            <p class="role">Captain, Team 29295D</p>
             <p>
               I led the team to three provincial qualifications, wrote the autonomous routines in C++ with PID
               control, and designed custom circuit boards.
             </p>
           </div>
         </article>
-        <div class="row">
-          <div class="side"><p>Tools I use</p></div>
-          <div>
-            <p><b>Languages:</b> SystemVerilog, Verilog, C, C++, Python, RISC-V assembly, Swift.</p>
-            <p>
-              <b>Digital design:</b> RTL, FPGAs, state machines, pipelining, testbenches, synthesis, static
-              timing analysis, on-chip logic analysis.
-            </p>
-            <p>
-              <b>Embedded and PCB:</b> STM32, ESP32, PWM, UART, low-power design, Altium, Autodesk Fusion.
-            </p>
-            <p><b>Software:</b> Vivado, ModelSim, Icarus Verilog, STM32CubeIDE, Git, Linux.</p>
-          </div>
-        </div>
       </section>
 
       <section id="reading">
         <h2>Reading</h2>
-        <p>In reading order, left to right. Press a book to take it off the shelf.</p>
         <div id="shelf">
           <svg id="shelf-lines" aria-hidden="true"></svg>
           <svg class="plant" viewBox="0 0 220 190" aria-hidden="true">
@@ -293,9 +299,10 @@
     <footer id="contact">
       <div class="wrap">
         <h2>Contact</h2>
-        <p>Email is the best way to reach me, whether about work, a project, or a good trail.</p>
+        <p>Email is the best way to reach me, whether about work or a project.</p>
         <div class="links">
           <a href="mailto:ewanredgrift@gmail.com">ewanredgrift@gmail.com</a
+          ><a href="mailto:eredgrif@uwo.ca">eredgrif@uwo.ca</a
           ><a href="https://www.linkedin.com/in/ewan-redgrift/">LinkedIn</a
           ><a href="https://github.com/EwanRedgrift">GitHub</a>
         </div>
