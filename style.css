@@ -330,17 +330,14 @@ h3 {
   stroke: var(--wine);
   stroke-width: 1.3;
 }
-.lantern {
+.plant {
   position: absolute;
   bottom: 40px;
-  right: max(300px, 38%);
-  width: 84px;
+  right: clamp(24px, 9%, 90px);
+  width: 226px;
 }
-.canoe-model {
-  position: absolute;
-  bottom: 40px;
-  right: 42px;
-  width: min(230px, 27%);
+#shelf .leaf {
+  fill: color-mix(in srgb, var(--wine) 62%, var(--paper));
 }
 #books {
   position: absolute;
@@ -354,6 +351,7 @@ h3 {
   scrollbar-width: none;
 }
 #books li {
+  --thick: var(--size);
   flex: none;
   --cover: 158px;
   width: var(--thick);
@@ -450,6 +448,19 @@ h3 {
 .ruled .spine::after {
   background: var(--paper);
 }
+.woven .spine {
+  background: repeating-linear-gradient(45deg, var(--wine) 0 1.3px, var(--paper) 1.3px 4px);
+}
+.woven .spine > span {
+  padding: 10px 8px;
+  font-size: 14.5px;
+  background: var(--paper);
+  border: 1.3px solid var(--wine);
+}
+.woven .spine::before,
+.woven .spine::after {
+  background: var(--paper);
+}
 .plain .spine {
   background:
     linear-gradient(90deg, var(--paper) 72%, transparent 72%),
@@ -501,6 +512,13 @@ h3 {
   fill: currentColor;
   stroke: none;
 }
+.cover .back {
+  fill: var(--paper);
+  stroke: none;
+}
+.solid .cover .back {
+  fill: var(--wine);
+}
 .solid .cover {
   background: var(--wine);
   color: var(--paper);
@@ -525,19 +543,18 @@ h3 {
   color: var(--soft);
 }
 @media (max-width: 760px) {
-  .canoe-model {
-    display: none;
-  }
-  .lantern {
-    right: 34px;
+  .plant {
+    right: 22px;
+    width: 180px;
   }
 }
 @media (max-width: 560px) {
-  .lantern {
+  .plant {
     display: none;
   }
   #books li {
     --cover: 140px;
+    --thick: calc(var(--size) * 0.86);
   }
   .cover b {
     font-size: 22px;

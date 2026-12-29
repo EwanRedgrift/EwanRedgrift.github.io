@@ -1,5 +1,5 @@
 // Books in the order I read them, first to last. Add a line to add a book.
-// spine: 'solid', 'ruled' or 'plain'. thick and tall are in pixels. mark puts a ribbon in it.
+// spine: 'solid', 'woven', 'ruled' or 'plain'. thick and tall are in pixels. mark puts a ribbon in it.
 const BOOKS = [
   {
     title: 'Chip War',
@@ -7,9 +7,21 @@ const BOOKS = [
     status: 'Last read',
     about: 'How the semiconductor became something countries compete over.',
     spine: 'solid',
-    art: 'wafer',
+    art: 'chip',
     thick: 52,
     tall: 226,
+  },
+  {
+    title: 'The Invention of Nature',
+    author: 'Andrea Wulf',
+    status: 'Reading now',
+    about:
+      'Alexander von Humboldt’s travels through the New World, and how he came to see nature as one connected web.',
+    spine: 'woven',
+    art: 'mountain',
+    thick: 58,
+    tall: 246,
+    mark: true,
   },
   {
     title: 'Why Nations Fail',
@@ -17,7 +29,7 @@ const BOOKS = [
     status: 'Reading now',
     about: 'Why some countries grow rich and others stay poor, with the answer placed in their institutions.',
     spine: 'ruled',
-    art: 'border',
+    art: 'city',
     thick: 64,
     tall: 238,
     mark: true,
@@ -29,7 +41,7 @@ const BOOKS = [
     about:
       'The case for breadth and late specialization, soon to be read by someone specializing in electrical engineering.',
     spine: 'plain',
-    art: 'hills',
+    art: 'keys',
     thick: 46,
     tall: 214,
   },
@@ -111,51 +123,101 @@ const BOOKS = [
 
   // small engraved pictures for the covers
   const ART = {
-    wafer() {
-      let d = '';
+    // a silicon wafer with the American flag planted in it
+    chip() {
+      const [cx, cy, r, cell] = [42, 58, 30, 6.6];
+      let grid = '';
       for (let i = -4; i <= 4; i++) {
-        const half = Math.sqrt(38 * 38 - (i * 8.4) ** 2);
-        d += `M${50 + i * 8.4} ${45 - half}V${45 + half}M${50 - half} ${45 + i * 8.4}H${50 + half}`;
+        const half = Math.sqrt(r * r - (i * cell) ** 2);
+        grid += `M${cx + i * cell} ${cy - half}V${cy + half}M${cx - half} ${cy + i * cell}H${cx + half}`;
       }
       let dies = '';
-      for (let i = 0; i < 60; i++) {
+      for (let i = 0; i < 54; i++) {
         const a = Math.floor(noise(i) * 8) - 4;
         const b = Math.floor(noise(i + 90) * 8) - 4;
-        if (Math.hypot(a + 0.5, b + 0.5) < 3.8)
-          dies += `M${51.6 + a * 8.4} ${46.6 + b * 8.4}h5.200v5.200h-5.200z`;
+        if (Math.hypot(a + 0.5, b + 0.5) < 3.7)
+          dies += `M${cx + 1.3 + a * cell} ${cy + 1.3 + b * cell}h4v4h-4z`;
       }
-      return `<circle cx="50" cy="45" r="38"/><path d="${d}"/><path class="fill" d="${dies}"/>`;
-    },
-    border() {
-      let rich = '';
-      let poor = '';
-      for (let y = 10; y < 82; y += 4) {
-        const edge = 50 + Math.sin(y * 0.12) * 5;
-        rich += `M6 ${y}H${edge - 3}`;
-        if (y % 12 === 2) poor += `M${edge + 3} ${y}H94`;
+      const wave = (x) => Math.sin((x - 44) * 0.14) * 2.6;
+      let stripes = '';
+      for (let k = 0; k < 7; k++) {
+        const y = 5 + k * 4;
+        const top = [];
+        const bottom = [];
+        for (let x = 44; x <= 96; x += 4) {
+          top.push(`${x} ${(y + wave(x)).toFixed(1)}`);
+          bottom.unshift(`${x} ${(y + 2.1 + wave(x)).toFixed(1)}`);
+        }
+        stripes += `M${top.join('L')}L${bottom.join('L')}z`;
       }
-      let wire = 'M50 6';
-      for (let y = 6; y <= 84; y += 2) wire += `L${(50 + Math.sin(y * 0.12) * 5).toFixed(1)} ${y}`;
-      return `<path d="${rich}" stroke-width="2"/><path d="${poor}" stroke-width=".8"/><path d="${wire}" stroke-width="1.6"/>`;
+      let stars = '';
+      for (let i = 0; i < 9; i++) {
+        const x = 48.5 + (i % 3) * 6;
+        stars += `M${x - 0.9} ${8.2 + Math.floor(i / 3) * 4.6 + wave(x)}h1.8v1.800h-1.800z`;
+      }
+      const canton = `M44 ${4.5 + wave(44)}L54 ${4.5 + wave(54)}L65 ${4.5 + wave(65)}V${21 + wave(65)}L54 ${21 + wave(54)}L44 ${21 + wave(44)}z`;
+      return `<circle cx="${cx}" cy="${cy}" r="${r}"/><path d="${grid}"/><path class="fill" d="${dies}"/>
+        <path class="back" d="M41 2H98V36H41z"/><path class="fill" d="${stripes}${canton}"/><path class="back" d="${stars}"/>
+        <path stroke-width="2" d="M42.500 1V58"/>`;
     },
-    hills() {
-      let d = '';
-      for (let k = 0; k < 11; k++) {
-        const base = 26 + k * 5.4;
-        for (let x = 4; x <= 96; x += 3) {
-          const lift =
-            (11 - k) * (1.15 * Math.sin(x * 0.075 + k * 0.1) + 0.5 * Math.sin(x * 0.16 + k * 0.16));
-          d += `${x === 4 ? 'M' : 'L'}${x} ${(base - lift).toFixed(1)}`;
+    // Humboldt's mountain, with a different band of plants at each height
+    mountain() {
+      const edge = (y) => ((y - 9) / 73) ** 1.18 * 45;
+      let rock = '';
+      for (let y = 30; y < 82; y += 3.6) {
+        const w = edge(y);
+        const lean = Math.sin(y * 0.9) * 3;
+        rock += `M${(50 + lean - w * 0.05).toFixed(1)} ${y}H${(50 + w).toFixed(1)}`;
+      }
+      let plants = '';
+      for (const [y, n, h] of [
+        [50, 4, 5],
+        [62, 6, 7],
+        [74, 8, 9],
+      ]) {
+        for (let i = 0; i < n; i++) {
+          const w = edge(y) * 0.95;
+          const x = 50 - w + (i / (n - 0.2)) * w;
+          plants += `M${x.toFixed(1)} ${y + 3}v${-h}l${-h * 0.32} ${h * 0.8}h${h * 0.64}l${-h * 0.32} ${-h * 0.8}`;
         }
       }
-      return `<path d="${d}"/>`;
+      let sides = 'M4 82';
+      for (let y = 82; y >= 9; y -= 4) sides += `L${(50 - edge(Math.max(y, 9))).toFixed(1)} ${y}`;
+      for (let y = 10; y <= 82; y += 4) sides += `L${(50 + edge(y)).toFixed(1)} ${y}`;
+      return `<path d="M62 30L78 20L99 60M6 58L20 40L30 48" stroke-width=".9"/><path class="back" d="${sides}z"/>
+        <path d="${sides}L96 82H4" stroke-width="1.500"/><path d="${rock}"/><path class="fill" d="${plants}"/>
+        <path d="M41 28L44.500 25L47 30L50.500 24.500L53.500 30L56 25L59.500 28.500M50 9Q46 3 53 1"/>`;
+    },
+    // a tower and a row of shacks, with a border between them
+    city() {
+      let windows = '';
+      for (let y = 12; y < 80; y += 4) windows += `M14 ${y}H32`;
+      for (let y = 34; y < 80; y += 4) windows += `M36 ${y}H46`;
+      for (let y = 50; y < 80; y += 4) windows += `M4 ${y}H10`;
+      let wire = 'M54 4';
+      for (let y = 4; y <= 84; y += 2) wire += `L${(54 + Math.sin(y * 0.14) * 2.5).toFixed(1)} ${y}`;
+      const shacks =
+        'M62 82V70L69 64L76 70V82M76 82V73H86V82M74 73L88 70M86 82V68L92 63L98 68V82M67 82V75H71V82M90 82V76H94V82';
+      return `<path d="M12 82V8H34V82M34 30H48V82M2 82V46H12M23 8V1" stroke-width="1.500"/><path d="${windows}" stroke-width="2.200"/>
+        <path d="${wire}" stroke-width="1.600"/><path d="${shacks}" stroke-width=".9"/><path d="M0 82H100" stroke-width="1.500"/>`;
+    },
+    // four different keys on a rail
+    keys() {
+      const teeth = (x, y) => `M${x + 1.5} ${y}h6v3h-3v3h4v3.500h-7z`;
+      return `<path d="M4 8H96" stroke-width="2.500"/><path d="M16 8V15M39 8V15M62 8V15M85 8V15"/>
+        <path d="M16 15a8 8 0 1 0 .1 0zM16 19a4 4 0 1 0 .1 0z"/>
+        <path d="M31 16h16v13H31zM35 20h8v5h-8z"/>
+        <path d="M62 15l9 8l-9 8l-9-8zM62 19.500l4 3.500l-4 3.500l-4-3.500z"/>
+        <path d="M85 15a4.500 4.500 0 0 1 4 6.500a4.500 4.500 0 1 1-4 7a4.500 4.500 0 1 1-4-7a4.500 4.500 0 0 1 4-6.500z"/>
+        <path d="M16 31V82M39 29V72M62 31V86M85 30V77" stroke-width="3"/>
+        <path class="fill" d="${teeth(16, 70)}${teeth(39, 60)}${teeth(62, 74)}${teeth(85, 65)}"/>`;
     },
   };
 
   const picture = (name) => `<svg viewBox="0 0 100 90" aria-hidden="true">${ART[name]()}</svg>`;
 
   row.innerHTML = BOOKS.map(
-    (b, i) => `<li style="--thick:${b.thick}px;--tall:${b.tall}px">
+    (b, i) => `<li style="--size:${b.thick}px;--tall:${b.tall}px">
       <button type="button" class="book ${b.spine}" data-book="${i}" aria-expanded="false" aria-controls="book-card"
         aria-label="${b.title}, by ${b.author}. ${b.status}.">
         <span class="volume" aria-hidden="true">
@@ -183,8 +245,10 @@ const BOOKS = [
     take(button.getAttribute('aria-expanded') === 'true' ? -1 : Number(button.dataset.book));
     // on a full shelf, bring the opened book into view
     setTimeout(() => {
-      const past = button.parentElement.getBoundingClientRect().right - row.getBoundingClientRect().right;
-      if (past > 0) row.scrollBy({ left: past + 16, behavior: 'smooth' });
+      const view = row.getBoundingClientRect();
+      const spot = button.parentElement.getBoundingClientRect();
+      const move = Math.max(0, spot.right + 16 - view.right) + Math.min(0, spot.left - 16 - view.left);
+      if (move) row.scrollBy({ left: move, behavior: 'smooth' });
     }, 600);
   });
 
