@@ -253,37 +253,51 @@
         </div>
       </section>
 
-      <section id="reading" class="books">
+      <section id="reading">
         <h2>Reading</h2>
-        <article class="row">
-          <div class="side"><p>Reading now</p></div>
-          <div>
-            <h3>Why Nations Fail</h3>
-            <p class="role">Daron Acemoglu and James A. Robinson</p>
-            <p>
-              Why some countries grow rich and others stay poor, with the answer placed in their institutions.
-            </p>
-          </div>
-        </article>
-        <article class="row">
-          <div class="side"><p>Last read</p></div>
-          <div>
-            <h3>Chip War</h3>
-            <p class="role">Chris Miller</p>
-            <p>How the semiconductor became something countries compete over.</p>
-          </div>
-        </article>
-        <article class="row">
-          <div class="side"><p>Up next</p></div>
-          <div>
-            <h3>Range</h3>
-            <p class="role">David Epstein</p>
-            <p>
-              The case for breadth and late specialization, soon to be read by someone specializing in
-              electrical engineering.
-            </p>
-          </div>
-        </article>
+        <p>In reading order, left to right. Press a book to take it off the shelf.</p>
+        <div id="shelf">
+          <svg id="shelf-lines" aria-hidden="true"></svg>
+          <svg class="lantern" viewBox="0 0 90 150" aria-hidden="true">
+            <path class="line" d="M22 62C8 -8 82 -8 68 62" />
+            <path class="paper" d="M31 40h28l5 14H26zM24 56h42v66H24zM17 122h56l5 26H12z" />
+            <path
+              class="ink"
+              d="M34 30h22v5H34zM30 37h30l5 17H25zM22 54h46v5H22zM22 116h46v6H22zM18 124h54l1 4H17zM15 134h60l1 3H14zM13 141h64l1 7H12z"
+            />
+            <path class="ink" d="M45 72c7 11 11 17 11 25a11 11 0 0 1-22 0c0-8 4-14 11-25z" />
+            <path
+              class="paper"
+              d="M45 87c4 6 5.500 9 5.500 12a5.500 5.500 0 0 1-11 0c0-3 1.500-6 5.500-12z"
+            />
+            <path class="line" d="M24 59v57M66 59v57M29 59v57M61 59v57M63 59v57M59 62v51" />
+          </svg>
+          <svg class="canoe-model" viewBox="0 0 250 78" aria-hidden="true">
+            <path
+              class="paper"
+              d="M5 6C10 22 40 29 125 29S240 22 245 6C250 30 238 54 206 56H44C12 54 0 30 5 6z"
+            />
+            <path
+              class="line"
+              d="M5 6C10 22 40 29 125 29S240 22 245 6C250 30 238 54 206 56H44C12 54 0 30 5 6z"
+            />
+            <path
+              class="line"
+              d="M6 17C18 31 50 35 125 35S232 31 244 17M8 26C22 37 54 40 125 40S228 37 242 26"
+            />
+            <path
+              class="ink"
+              d="M12 34C30 44 60 46 125 46S220 44 238 34C232 48 222 55 206 56H44C28 55 18 48 12 34z"
+            />
+            <path
+              class="ink"
+              d="M5 6C10 22 40 29 125 29S240 22 245 6L245 11C238 26 205 33 125 33S12 26 5 11z"
+            />
+            <path class="ink" d="M66 56h10l5 17h-9zM184 56h-10l-5 17h9zM62 73h28v5H62zM160 73h28v5h-28z" />
+          </svg>
+          <ol id="books"></ol>
+        </div>
+        <div id="book-card" class="row" role="status"></div>
       </section>
     </main>
 
@@ -302,5 +316,6 @@
     <script src="shoreline.js"></script>
     <script src="lake.js"></script>
     <script src="tictactoe.js"></script>
+    <script src="books.js"></script>
   </body>
 </html>

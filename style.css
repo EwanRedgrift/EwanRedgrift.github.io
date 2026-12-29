@@ -307,11 +307,253 @@ h3 {
 }
 
 /* Reading */
-.books h3 {
-  margin-bottom: 0.1em;
+#shelf {
+  position: relative;
+  height: 320px;
+  margin: 26px 0 28px;
+  overflow: hidden;
 }
-.books .row {
-  margin-bottom: clamp(24px, 3.4vw, 36px);
+#shelf-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#shelf .ink {
+  fill: var(--wine);
+}
+#shelf .paper {
+  fill: var(--paper);
+}
+#shelf .line {
+  fill: none;
+  stroke: var(--wine);
+  stroke-width: 1.3;
+}
+.lantern {
+  position: absolute;
+  bottom: 40px;
+  right: max(300px, 38%);
+  width: 84px;
+}
+.canoe-model {
+  position: absolute;
+  bottom: 40px;
+  right: 42px;
+  width: min(230px, 27%);
+}
+#books {
+  position: absolute;
+  inset: 0 15px;
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  padding: 0 14px 40px clamp(8px, 4vw, 38px);
+  list-style: none;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+#books li {
+  flex: none;
+  --cover: 158px;
+  width: var(--thick);
+  height: var(--tall);
+  transition:
+    width 0.55s cubic-bezier(0.3, 0.7, 0.2, 1),
+    margin 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
+  perspective: 1100px;
+}
+#books li:has([aria-expanded='true']) {
+  width: calc(var(--thick) * 0.42 + var(--cover) * 0.9);
+  margin-inline: 12px 14px;
+}
+#books li:first-child:has([aria-expanded='true']) {
+  margin-left: 0;
+}
+.book {
+  display: block;
+  width: var(--thick);
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--wine);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.volume {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 100% 50%;
+  transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.book:hover .volume {
+  transform: translateY(-7px);
+}
+.book[aria-expanded='true'] .volume {
+  transform: translate3d(calc(var(--thick) * -0.58), -16px, 0) rotateY(-65deg);
+}
+.spine,
+.cover {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border: 1.3px solid var(--wine);
+  background: var(--paper);
+}
+.spine {
+  left: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding-block: 26px;
+}
+.spine > span {
+  writing-mode: vertical-rl;
+  font-weight: 700;
+  font-size: 16.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.spine::before,
+.spine::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  border-block: 1.3px solid currentColor;
+}
+.spine::before {
+  top: 13px;
+}
+.spine::after {
+  bottom: 13px;
+}
+.solid .spine {
+  background: var(--wine);
+  color: var(--paper);
+}
+.ruled .spine {
+  background: repeating-linear-gradient(var(--wine) 0 1.5px, var(--paper) 1.5px 4px);
+}
+.ruled .spine > span {
+  padding: 12px 9px;
+  background: var(--paper);
+  border: 1.3px solid var(--wine);
+}
+.ruled .spine::before,
+.ruled .spine::after {
+  background: var(--paper);
+}
+.plain .spine {
+  background:
+    linear-gradient(90deg, var(--paper) 72%, transparent 72%),
+    repeating-linear-gradient(90deg, var(--wine) 0 1px, var(--paper) 1px 3.5px);
+}
+.cover {
+  left: 100%;
+  width: var(--cover);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 12px 15px;
+  text-align: center;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+.book[aria-expanded='true'] .cover {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid currentColor;
+}
+.cover b {
+  font:
+    400 25px/1.08 'Libre Caslon Display',
+    Baskerville,
+    Georgia,
+    serif;
+}
+.cover > span {
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.cover svg {
+  width: 84%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+}
+.cover .fill {
+  fill: currentColor;
+  stroke: none;
+}
+.solid .cover {
+  background: var(--wine);
+  color: var(--paper);
+}
+.ribbon {
+  position: absolute;
+  right: 12px;
+  top: 100%;
+  width: 9px;
+  height: 24px;
+  background: var(--wine);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+#book-card {
+  align-content: start;
+  min-height: 9.5em;
+}
+#book-card .status {
+  margin: 0;
+  padding-top: 0.2em;
+  font-size: 15.5px;
+  color: var(--soft);
+}
+@media (max-width: 760px) {
+  .canoe-model {
+    display: none;
+  }
+  .lantern {
+    right: 34px;
+  }
+}
+@media (max-width: 560px) {
+  .lantern {
+    display: none;
+  }
+  #books li {
+    --cover: 140px;
+  }
+  .cover b {
+    font-size: 22px;
+  }
+  #book-card {
+    min-height: 12.5em;
+  }
+  #book-card .status {
+    padding: 0 0 0.3em;
+  }
+}
+
+@media (max-width: 350px) {
+  #books li {
+    --cover: 122px;
+  }
 }
 
 /* Footer */
