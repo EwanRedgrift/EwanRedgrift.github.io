@@ -317,7 +317,7 @@ const BOOKS = [
     const book = BOOKS[index];
     card.innerHTML = book
       ? `<p class="status">${book.status}</p><div><h3>${book.title}${book.subtitle ? `: ${book.subtitle}` : ''}</h3><p class="role">${book.author}</p><p>${book.about}</p></div>`
-      : '<p class="status"></p><div><p>Press a book to take it off the shelf.</p></div>';
+      : '<p class="status"></p><div><p>You can take a book off the shelf.</p></div>';
   }
 
   row.addEventListener('click', (event) => {
