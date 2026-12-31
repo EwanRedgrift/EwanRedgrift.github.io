@@ -240,10 +240,9 @@
         y: Math.max(skyTop + 30, 236 - Math.sin(Math.PI * f) * (day ? 180 * day.high : 150)),
         moon: day ? null : ((((now - Date.UTC(2000, 0, 6, 18, 14)) / DAY / 29.530588) % 1) + 1) % 1,
       };
-      let s = day
-        ? `Lake Superior at ${clock(now)}, with the sun where it should be. It sets at ${clock(day.set)}`
-        : `Lake Superior at ${clock(now)}, under tonight’s moon. The sun is up at ${clock(next.rise)}`;
-      cap.textContent = s + (s.endsWith('.') ? '' : '.') + ' You can take the canoe out.';
+      const [event, at] = day ? ['sets', day.set] : ['rises', next.rise];
+      const time = clock(now).replace(/\.?$/, '.');
+      cap.textContent = `Lake Superior, ${time} The sun ${event} at ${clock(at).split(/\s/)[0]}. You can take the canoe out.`;
     };
   }
   const drawOrb = (g) => {
